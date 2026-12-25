@@ -22,7 +22,8 @@ To go back to your old home screen, open Android settings, search for "Home app"
 - Every permission is optional. Home works without them and shows less.
 - Weather comes from MET Norway. Home sends them a rounded location and nothing else about you.
 - News comes from the feeds you add yourself.
-- Copying your layout between phones with an Enzonic account isn't switched on yet. You can save a backup to a file.
+- You can keep your layout in an Enzonic account and use it on another phone. It is off until you sign in and turn it on in Home's settings.
+  This is new, so save a backup file too.
 
 ## Check the file
 
