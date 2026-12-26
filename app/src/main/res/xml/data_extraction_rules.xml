@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in tokens are encrypted with a key that never leaves this phone, so a copy would be useless.
+     Which apps someone opens, hides, locks or ignores is private. Weather and news are only caches. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="home/account.json" />
+        <exclude domain="file" path="home/search-history.json" />
+        <exclude domain="file" path="home/focus.json" />
+        <exclude domain="file" path="home/notifications.json" />
+        <exclude domain="file" path="home/digest.json" />
+        <exclude domain="file" path="home/digest-held.json" />
+        <exclude domain="file" path="home/breaks-last.json" />
+        <exclude domain="file" path="home/new-apps.json" />
+        <exclude domain="file" path="home/weather.json" />
+        <exclude domain="file" path="home/news.json" />
+        <!-- Half-written and set-aside copies of the private files. -->
+        <exclude domain="file" path="home/account.json.tmp" />
+        <exclude domain="file" path="home/focus.json.tmp" />
+        <exclude domain="file" path="home/focus.json.bad" />
+        <exclude domain="file" path="home/search-history.json.tmp" />
+        <exclude domain="file" path="home/search-history.json.bad" />
+        <exclude domain="file" path="home/notifications.json.tmp" />
+        <exclude domain="file" path="home/notifications.json.bad" />
+        <exclude domain="file" path="home/digest.json.tmp" />
+        <exclude domain="file" path="home/digest.json.bad" />
+        <exclude domain="file" path="home/digest-held.json.tmp" />
+        <exclude domain="file" path="home/digest-held.json.bad" />
+        <!-- These can name hidden apps. HomeBackupAgent sends filtered copies instead. -->
+        <exclude domain="file" path="home/layout.json" />
+        <exclude domain="file" path="home/layout.json.tmp" />
+        <exclude domain="file" path="home/layout.json.bad" />
+        <exclude domain="file" path="home/appearance.json" />
+        <exclude domain="file" path="home/appearance.json.tmp" />
+        <exclude domain="file" path="home/appearance.json.bad" />
+        <exclude domain="file" path="home/app-styles.json" />
+        <exclude domain="file" path="home/app-styles.json.tmp" />
+        <exclude domain="file" path="home/app-styles.json.bad" />
+        <exclude domain="file" path="home/app-groups.json" />
+        <exclude domain="file" path="home/app-groups.json.tmp" />
+        <exclude domain="file" path="home/app-groups.json.bad" />
+        <!-- The apps chosen for headphones, and a font file, which may not be the owner's to copy. -->
+        <exclude domain="file" path="home/headphones.json" />
+        <exclude domain="file" path="home/headphones.json.tmp" />
+        <exclude domain="file" path="home/headphones.json.bad" />
+        <exclude domain="file" path="home/fonts" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="home/account.json" />
+        <exclude domain="file" path="home/search-history.json" />
+        <exclude domain="file" path="home/focus.json" />
+        <exclude domain="file" path="home/notifications.json" />
+        <exclude domain="file" path="home/digest.json" />
+        <exclude domain="file" path="home/digest-held.json" />
+        <exclude domain="file" path="home/breaks-last.json" />
+        <exclude domain="file" path="home/new-apps.json" />
+        <exclude domain="file" path="home/weather.json" />
+        <exclude domain="file" path="home/news.json" />
+        <!-- Half-written and set-aside copies of the private files. -->
+        <exclude domain="file" path="home/account.json.tmp" />
+        <exclude domain="file" path="home/focus.json.tmp" />
+        <exclude domain="file" path="home/focus.json.bad" />
+        <exclude domain="file" path="home/search-history.json.tmp" />
+        <exclude domain="file" path="home/search-history.json.bad" />
+        <exclude domain="file" path="home/notifications.json.tmp" />
+        <exclude domain="file" path="home/notifications.json.bad" />
+        <exclude domain="file" path="home/digest.json.tmp" />
+        <exclude domain="file" path="home/digest.json.bad" />
+        <exclude domain="file" path="home/digest-held.json.tmp" />
+        <exclude domain="file" path="home/digest-held.json.bad" />
+        <!-- These can name hidden apps. HomeBackupAgent sends filtered copies instead. -->
+        <exclude domain="file" path="home/layout.json" />
+        <exclude domain="file" path="home/layout.json.tmp" />
+        <exclude domain="file" path="home/layout.json.bad" />
+        <exclude domain="file" path="home/appearance.json" />
+        <exclude domain="file" path="home/appearance.json.tmp" />
+        <exclude domain="file" path="home/appearance.json.bad" />
+        <exclude domain="file" path="home/app-styles.json" />
+        <exclude domain="file" path="home/app-styles.json.tmp" />
+        <exclude domain="file" path="home/app-styles.json.bad" />
+        <exclude domain="file" path="home/app-groups.json" />
+        <exclude domain="file" path="home/app-groups.json.tmp" />
+        <exclude domain="file" path="home/app-groups.json.bad" />
+        <!-- The apps chosen for headphones, and a font file, which may not be the owner's to copy. -->
+        <exclude domain="file" path="home/headphones.json" />
+        <exclude domain="file" path="home/headphones.json.tmp" />
+        <exclude domain="file" path="home/headphones.json.bad" />
+        <exclude domain="file" path="home/fonts" />
+    </device-transfer>
+</data-extraction-rules>
