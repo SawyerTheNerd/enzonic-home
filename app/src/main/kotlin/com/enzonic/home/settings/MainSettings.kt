@@ -100,6 +100,7 @@ private fun Links(host: SettingsActivity, style: StyleId) {
     }
     SectionTitle("Look")
     Link(SettingsPage.LOOK, Glyphs.Palette, Styles.getValue(style).title)
+    Link(SettingsPage.WALLPAPER, Glyphs.Wallpaper, "Your photos, designs and plain colours")
     Link(SettingsPage.ICONS, Glyphs.Palette, "Icon pack, shape, size and own icons")
     Link(SettingsPage.BADGES, Glyphs.Bell, "Numbers or dots, colour and place")
     Link(SettingsPage.MOTION, Glyphs.Gesture, "Speed and how apps open")

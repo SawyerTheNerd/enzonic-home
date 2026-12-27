@@ -29,6 +29,7 @@ import com.enzonic.home.notifications.Digest
 import com.enzonic.home.notifications.NotificationRepository
 import com.enzonic.home.search.SearchRepository
 import com.enzonic.home.settings.Backup
+import com.enzonic.home.settings.WallpaperSetter
 import com.enzonic.home.ui.home.HomeState
 import com.enzonic.home.ui.home.PendingWidget
 import com.enzonic.home.widgets.ReservedWidget
@@ -101,6 +102,7 @@ class Graph(val app: Application) {
     val http by lazy { newHttpClient() }
     val iconPacks by lazy { IconPacks(this) }
     val appStyles by lazy { AppStyles(this) }
+    val wallpaper by lazy { WallpaperSetter(this) }
     val groups by lazy { Groups(this) }
     val headphones by lazy { Headphones(this) }
     val breaks by lazy { Breaks(this) }

@@ -29,6 +29,8 @@ class SettingsIndexTest {
         assertEquals(SettingsPage.BADGES, find("badges").first().page)
         assertTrue("Letters at the side" in titles("a-z"))
         assertTrue("Tick at each letter" in titles("vibrate"))
+        listOf("gradient", "designs").forEach { assertTrue(it, "Designs" in titles(it)) }
+        assertTrue("Mix a colour" in titles("plain colour"))
     }
 
     @Test
@@ -131,7 +133,8 @@ class SettingsIndexTest {
     }
 
     private val sources = mapOf(
-        SettingsPage.LOOK to listOf("LookSettings", "Themes", "Gradients"),
+        SettingsPage.LOOK to listOf("LookSettings", "Themes"),
+        SettingsPage.WALLPAPER to listOf("WallpaperSettings"),
         SettingsPage.LIST to listOf("ListSettings"),
         SettingsPage.HOME to listOf("HomePageSettings"),
         SettingsPage.DOCK to listOf("DockSettings"),
@@ -153,7 +156,8 @@ class SettingsIndexTest {
 
     /** Left out on purpose: rows that come and go with a permission or a step, and links to other pages. */
     private val leftOut = setOf(
-        "LOOK: Undo the theme", "LOOK: Also set its wallpaper",
+        "LOOK: Undo the theme", "LOOK: Also set its wallpaper", "LOOK: Wallpaper",
+        "WALLPAPER: Where",
         "LIST: Allow usage access", "LIST: Allow notification access", "LIST: Allow calendar access",
         "HOME: Set your place",
         "DRAWER: Undo the last change to folders and tabs",

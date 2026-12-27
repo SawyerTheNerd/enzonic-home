@@ -39,7 +39,8 @@ fun SettingsPage.shownIn(style: StyleId) = when (this) {
 /** Words someone might type to reach a whole page. */
 fun pageWords(page: SettingsPage) = when (page) {
     SettingsPage.MAIN -> "launcher preferences"
-    SettingsPage.LOOK -> "theme dark light icons shape wallpaper appearance"
+    SettingsPage.LOOK -> "theme dark light icons shape appearance"
+    SettingsPage.WALLPAPER -> "background photo picture image change lock screen gradients designs plain"
     SettingsPage.LIST -> "favourites alphabet header clock corner button notifications"
     SettingsPage.HOME -> "grid columns rows labels padding scroll effect endless indicator search bar status bar landscape"
     SettingsPage.DOCK -> "hide icons pages background opacity labels"
@@ -143,12 +144,19 @@ val settingRows: List<SettingRow> = buildList {
         section("Font")
         row("Font", "typeface text letters")
         row("Pick a font file", "typeface own custom")
-        section("Wallpaper and screen")
-        row("Behind the home screen", "wallpaper background blur dim")
+        section("Screen")
         row("Turn with the phone", "rotate rotation landscape sideways")
         row("Press and hold menu", "long press")
-        section(null)
-        row("Wallpapers", "background gradient")
+    }
+    page(SettingsPage.WALLPAPER) {
+        row("Choose a photo", "own picture image gallery crop zoom")
+        row("Designs", "gradients colour fades built in")
+        section("Plain colours")
+        row("Mix a colour", "own custom solid plain")
+        section("On the home screen")
+        row("Behind the home screen", "background dim dimmed solid")
+        section("More wallpapers")
+        row("Live wallpapers and other apps", "moving animated android phone")
     }
     page(SettingsPage.LIST) {
         section("Alphabet")

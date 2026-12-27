@@ -100,7 +100,7 @@ fun HomePageSettings(host: SettingsActivity) {
     if (!list) {
         SwitchRow("Endless scrolling", pages.endless, "After the last page comes the first") { on -> editPages { it.copy(endless = on) } }
     }
-    SwitchRow("Wallpaper moves with the pages", pages.wallpaperScroll, "Not every wallpaper can move") { on ->
+    SwitchRow("Wallpaper moves with the pages", pages.wallpaperScroll, "Live wallpapers and ones wider than the screen can move") { on ->
         editPages { it.copy(wallpaperScroll = on) }
     }
     if (!list) {

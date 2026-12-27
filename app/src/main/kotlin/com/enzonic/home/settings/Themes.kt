@@ -163,7 +163,8 @@ fun ThemeChoices(graph: Graph) {
     var before by rememberSaveable { mutableStateOf<String?>(null) }
     // Set once a saved theme is used, since undoing then has more to put back.
     var everything by rememberSaveable { mutableStateOf(false) }
-    var message by remember { mutableStateOf<String?>(null) }
+    // Saved, since a new wallpaper makes Android start this screen again.
+    var message by rememberSaveable { mutableStateOf<String?>(null) }
     var done by rememberSaveable { mutableStateOf<String?>(null) }
     var naming by rememberSaveable { mutableStateOf(false) }
     var renaming by rememberSaveable { mutableStateOf<String?>(null) }

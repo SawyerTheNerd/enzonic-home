@@ -17,7 +17,7 @@ enum class IconShape(val title: String) {
 }
 
 @Serializable
-enum class Backdrop(val title: String) { WALLPAPER("Wallpaper"), DIMMED("Dimmed wallpaper"), SOLID("Plain colour") }
+enum class Backdrop(val title: String) { WALLPAPER("Wallpaper"), DIMMED("Dimmed wallpaper"), SOLID("No wallpaper") }
 
 @Serializable
 enum class DrawerMode(val title: String) { GRID("Icon grid"), LIST("List"), PAGES("Pages side by side") }

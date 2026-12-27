@@ -41,6 +41,7 @@ import com.enzonic.home.model.children
 import com.enzonic.home.notifications.Notice
 import com.enzonic.home.notifications.sendFrom
 import com.enzonic.home.settings.SettingsActivity
+import com.enzonic.home.settings.SettingsPage
 import com.enzonic.home.ui.notifications.appKey
 import com.enzonic.home.ui.theme.launchOptions
 import com.enzonic.home.ui.theme.opening
@@ -215,7 +216,7 @@ class HomeState(val graph: Graph, val activity: ComponentActivity, val scope: Co
             GestureAction.ASSISTANT -> orSay(phone.openAssistant(), "This phone has no assistant")
             GestureAction.TORCH ->
                 orSay(phone.toggleTorch(), if (phone.hasTorch) "The camera is using the torch" else "This phone has no torch")
-            GestureAction.WALLPAPER -> orSay(phone.openWallpaper())
+            GestureAction.WALLPAPER -> openSettings(SettingsPage.WALLPAPER.key)
             GestureAction.PHONE_SETTINGS -> orSay(phone.openPhoneSettings())
         }
     }

@@ -66,7 +66,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.enzonic.home.graph
 import com.enzonic.home.model.Appearance
-import com.enzonic.home.model.Backdrop
 import com.enzonic.home.model.FontChoice
 import com.enzonic.home.model.MenuStyle
 import com.enzonic.home.model.StyleId
@@ -127,15 +126,12 @@ fun LookSettings(host: SettingsActivity) {
     SectionTitle("Font")
     FontChoices(appearance.font) { font -> edit { it.copy(font = font) } }
 
-    SectionTitle("Wallpaper and screen")
-    ChoiceRow("Behind the home screen", Backdrop.entries, appearance.backdrop ?: spec.backdrop, { it.title }) { b ->
-        edit { it.copy(backdrop = b) }
+    SectionTitle("Screen")
+    ActionRow("Wallpaper", icon = Glyphs.Wallpaper, detail = "Photos, designs, plain colours and what is behind the home screen") {
+        host.open(SettingsPage.WALLPAPER)
     }
     SwitchRow("Turn with the phone", appearance.rotate, "Home also works sideways") { on -> edit { it.copy(rotate = on) } }
     ChoiceRow("Press and hold menu", MenuStyle.entries, appearance.menu, { it.title }) { m -> edit { it.copy(menu = m) } }
-
-    SectionTitle("Wallpapers")
-    GradientChoices(graph)
 }
 
 /** Picking a style starts again from how that style is meant to look. Gestures and light or dark stay. */
@@ -207,7 +203,8 @@ private fun AccentChoices(accent: Int?, onPick: (Int?) -> Unit) {
         "Your own colour", icon = Glyphs.Palette, detail = if (own) "In use" else null,
         trailing = { if (own) Box(Modifier.size(24.dp).clip(CircleShape).background(Color(accent!! or -0x1000000))) },
     ) { mixing = true }
-    if (mixing) MixColour(accent ?: Accents.first().second, onDismiss = { mixing = false }) {
+    val note = "Home adjusts it where needed so text stays readable."
+    if (mixing) MixColour(accent ?: Accents.first().second, note, onDismiss = { mixing = false }) {
         onPick(it)
         mixing = false
     }
@@ -232,9 +229,9 @@ private fun Swatches(colours: List<Pair<String, Int>>, picked: Int?, onPick: (In
     }
 }
 
-/** Hue, strength and brightness, with the colour they make shown above. */
+/** Hue, strength and brightness, with the colour they make shown above. [note] says what becomes of it. */
 @Composable
-private fun MixColour(from: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+internal fun MixColour(from: Int, note: String, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
     val start = remember { FloatArray(3).also { android.graphics.Color.colorToHSV(from, it) } }
     var hue by rememberSaveable { mutableFloatStateOf(start[0]) }
     var strength by rememberSaveable { mutableFloatStateOf(start[1]) }
@@ -253,7 +250,7 @@ private fun MixColour(from: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
                 Slider(strength, { strength = it }, Modifier.semantics { contentDescription = "Strength" })
                 Text("Brightness")
                 Slider(bright, { bright = it }, Modifier.semantics { contentDescription = "Brightness" })
-                Text("Home adjusts it where needed so text stays readable.", style = MaterialTheme.typography.bodySmall)
+                Text(note, style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = { TextButton({ onPick(colour) }) { Text("Use") } },

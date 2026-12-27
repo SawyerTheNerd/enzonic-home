@@ -46,6 +46,7 @@ import com.enzonic.home.ui.theme.LocalLook
 enum class SettingsPage(val key: String, val title: String, val content: @Composable (SettingsActivity) -> Unit) {
     MAIN("main", "Home settings", { MainSettings(it) }),
     LOOK("look", "Style", { LookSettings(it) }),
+    WALLPAPER("wallpaper", "Wallpaper", { WallpaperSettings(it) }),
     LIST("list", "List home", { ListSettings(it) }),
     HOME("home", "Pages and grid", { HomePageSettings(it) }),
     DOCK("dock", "Dock", { DockSettings(it) }),

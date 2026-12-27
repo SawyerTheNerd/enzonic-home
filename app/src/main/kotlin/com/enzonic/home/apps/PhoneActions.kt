@@ -84,7 +84,6 @@ class PhoneActions(private val activity: Activity) {
     }.isSuccess
 
     fun openAssistant() = start(Intent(Intent.ACTION_VOICE_COMMAND)) || start(Intent(Intent.ACTION_ASSIST))
-    fun openWallpaper() = start(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), null))
     fun openPhoneSettings() = start(Intent(Settings.ACTION_SETTINGS))
     fun start(intent: Intent) = runCatching { activity.startActivity(intent) }.isSuccess
 }
